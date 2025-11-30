@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Students</h1>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>City</th>
+            <th>Action</th>
+        </tr>
+        <% if (typeof students !=='undefined' && students.length> 0) { %>
+            <% students.forEach((student)=> { %>
+                <tr>
+                    <td>
+                        <%= student.name %>
+                    </td>
+                    <td>
+                        <%= student.age %>
+                    </td>
+                    <td>
+                        <%= student.city %>
+                    </td>
+                    <td>
+                        <a href="/ui/student/<%= student._id %>">Update</a>
+                        <a href="/ui/delete/<%= student._id %>">Delete</a>
+                    </td>
+                </tr>
+                <% }); %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="3">No students found</td>
+                        </tr>
+                        <% } %>
+    </table>
+</body>
+
+</html>
